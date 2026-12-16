@@ -28,5 +28,6 @@ jobs:
       - uses: arkwarden-io/arkwarden-refactor@15de6a91c4f53d911267970133268dcaa7331054d36b0ba1743316699bd707c8 # v0.2.7
         with:
           mode: assess
+          allow_free_model: 'true' # public test fixture: no model key on purpose
         env:
           API_URL: https://arkwarden.io
