@@ -64,5 +64,6 @@ variable "db_password" {
 
 variable "ssh_ingress_cidrs" {
   type        = list(string)
-  description = "CIDR blocks permitted to reach SSH (port 22) on the web security group. Supply a restricted range."
+  description = "CIDR blocks permitted to reach SSH (port 22) on the web security group."
+  default     = ["10.0.0.0/8"]
 }
