@@ -30,11 +30,11 @@ resource "aws_security_group" "web" {
   description = "e2e fixture"
 
   ingress {
-    description = "ssh from anywhere"
+    description = "ssh from allowed CIDRs"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = var.ssh_ingress_cidrs
   }
 
   egress {
@@ -60,4 +60,9 @@ resource "aws_db_instance" "app" {
 variable "db_password" {
   type      = string
   sensitive = true
+}
+
+variable "ssh_ingress_cidrs" {
+  type        = list(string)
+  description = "CIDR blocks permitted to reach SSH (port 22) on the web security group. Supply a restricted range."
 }
