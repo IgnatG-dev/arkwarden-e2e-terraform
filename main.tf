@@ -1,4 +1,6 @@
 terraform {
+  required_version = ">= 1.3.0"
+
   required_providers {
     aws = {
       source  = "hashicorp/aws"
@@ -53,7 +55,7 @@ resource "aws_db_instance" "app" {
   username            = "app"
   password            = var.db_password
   storage_encrypted   = false
-  publicly_accessible = true
+  publicly_accessible = false
   skip_final_snapshot = true
 }
 
