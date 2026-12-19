@@ -131,7 +131,7 @@ jobs:
           fi
 
       - name: ArkWarden (Cloud-dispatched)
-        uses: arkwarden-io/arkwarden-refactor@57d4bf8ab7338038b55f36d11457dc56fa4512f6b3465b0618e07885422429df # v0.2.11
+        uses: arkwarden-io/arkwarden-refactor@df88de9c289c4d6fdbe51f1d14e82f10d746be5cc3fddd879de25824d3f99ffa # v0.2.12
         with:
           tools_enabled: +tflint # tflint is off unless named here (MPL-2.0 licence opt-in)
           mode: ${{ github.event.client_payload.mode || 'remediate' }}
