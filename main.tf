@@ -1,4 +1,6 @@
 terraform {
+  required_version = ">= 1.0"
+
   required_providers {
     aws = {
       source  = "hashicorp/aws"
@@ -13,16 +15,8 @@ provider "aws" {
 
 # Deliberately misconfigured: an E2E fixture for ArkWarden. Do not apply.
 
-resource "aws_s3_bucket" "logs" {
-  bucket = "arkwarden-e2e-fixture-logs"
-}
-
-resource "aws_s3_bucket_public_access_block" "logs" {
-  bucket                  = aws_s3_bucket.logs.id
-  block_public_acls       = false
-  block_public_policy     = false
-  ignore_public_acls      = false
-  restrict_public_buckets = false
+module "logging" {
+  source = "./modules/logging"
 }
 
 resource "aws_security_group" "web" {
@@ -60,4 +54,14 @@ resource "aws_db_instance" "app" {
 variable "db_password" {
   type      = string
   sensitive = true
+}
+
+moved {
+  from = aws_s3_bucket.logs
+  to   = module.logging.aws_s3_bucket.logs
+}
+
+moved {
+  from = aws_s3_bucket_public_access_block.logs
+  to   = module.logging.aws_s3_bucket_public_access_block.logs
 }
